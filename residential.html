@@ -137,7 +137,7 @@
     <div class="sec-head center">
       <div class="kicker">Price list</div>
       <h2>Clear prices, no surprises</h2>
-      <p>Prices in AUD. You pay when you book; free cancellation up to 48 hours before.</p>
+      <p>Prices in AUD. <a href="#calculator">Use the quote calculator</a> to work out your total. You pay when you book; free cancellation up to 48 hours before, free date changes up to 24 hours before.</p>
     </div>
     <div class="price-lists">
       <div class="plist">
@@ -167,6 +167,74 @@
           <tr><th>4 bedrooms</th><td><b>$730</b></td><td><b>$810</b></td><td><b>$890</b></td></tr>
         </table>
         <p class="small">Includes products and equipment: kitchen and oven, bathrooms, inside cupboards, skirting, internal windows and floors. Carpet steam cleaning +$40 per room. 5+ bedrooms, two-storey homes or very heavy cleans: we'll quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker">Quote calculator</div>
+      <h2>Work out your price</h2>
+      <p>Pick what you need and see the estimate straight away. We confirm the final price with you before you pay.</p>
+    </div>
+    <div class="calc" data-calc>
+      <div class="calc-in">
+        <div class="calc-tabs" role="tablist" aria-label="Type of clean">
+          <button type="button" role="tab" aria-selected="true" data-mode="hourly">Cleaning &amp; organising</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="eol">End of lease</button>
+        </div>
+
+        <div class="calc-panel" data-panel="hourly">
+          <p class="small">Choose one or more services and the hours for each. Not sure how long it takes? Start with our suggestion; we'll confirm it with you.</p>
+          <div class="calc-row" data-svc="tidy" data-rate="60" data-min="2" data-name="Tidying &amp; cleaning">
+            <label class="calc-check"><input type="checkbox" checked> <span>Tidying &amp; cleaning <small>$60/hr · min 2 hrs</small></span></label>
+            <div class="stepper"><button type="button" data-step="-0.5" aria-label="Fewer hours">−</button><output>2</output> hrs<button type="button" data-step="0.5" aria-label="More hours">+</button></div>
+          </div>
+          <div class="calc-row" data-svc="deep" data-rate="70" data-min="3" data-name="Deep clean">
+            <label class="calc-check"><input type="checkbox"> <span>Deep clean <small>$70/hr · min 3 hrs</small></span></label>
+            <div class="stepper"><button type="button" data-step="-0.5" aria-label="Fewer hours">−</button><output>3</output> hrs<button type="button" data-step="0.5" aria-label="More hours">+</button></div>
+          </div>
+          <div class="calc-row" data-svc="home" data-rate="80" data-min="3" data-name="Home organiser">
+            <label class="calc-check"><input type="checkbox"> <span>Home organiser <small>$80/hr · min 3 hrs</small></span></label>
+            <div class="stepper"><button type="button" data-step="-0.5" aria-label="Fewer hours">−</button><output>3</output> hrs<button type="button" data-step="0.5" aria-label="More hours">+</button></div>
+          </div>
+          <div class="calc-row" data-svc="wardrobe" data-rate="80" data-min="3" data-name="Wardrobe organiser">
+            <label class="calc-check"><input type="checkbox"> <span>Wardrobe organiser <small>$80/hr · min 3 hrs</small></span></label>
+            <div class="stepper"><button type="button" data-step="-0.5" aria-label="Fewer hours">−</button><output>3</output> hrs<button type="button" data-step="0.5" aria-label="More hours">+</button></div>
+          </div>
+          <label class="calc-check calc-extra"><input type="checkbox" data-products> <span>Bring our cleaning products <small>+$20 per visit · otherwise we use yours</small></span></label>
+        </div>
+
+        <div class="calc-panel" data-panel="eol" hidden>
+          <p class="small">Fixed price, cleaning products and equipment included.</p>
+          <div class="calc-grid">
+            <label>Bedrooms
+              <select data-beds>
+                <option value="0">Studio</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option>
+              </select>
+            </label>
+            <label>Bathrooms
+              <select data-baths><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4 or more</option></select>
+            </label>
+          </div>
+          <label class="calc-check calc-extra"><input type="checkbox" data-storey> <span>Two-storey home</span></label>
+        </div>
+
+        <div class="calc-carpet">
+          <label class="calc-check"><input type="checkbox" data-carpet> <span>Add carpet steam cleaning <small>$40/room · min 3 rooms</small></span></label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer rooms">−</button><output>3</output> rooms<button type="button" data-step="1" aria-label="More rooms">+</button></div>
+        </div>
+      </div>
+
+      <div class="calc-out" aria-live="polite">
+        <h3>Your estimate</h3>
+        <table class="calc-lines"></table>
+        <div class="calc-total"><span>Estimated total</span><b data-total>$0</b></div>
+        <p class="calc-note" data-note></p>
+        <button type="button" class="btn" data-calc-book>Request this booking</button>
+        <p class="small">Prices in AUD. If the job takes longer than estimated, extra time is charged at the same hourly rate and we'll check with you first. Mattresses and upholstery: ask us for a quote.</p>
       </div>
     </div>
   </div>
@@ -212,7 +280,7 @@
     </div>
     <div class="faq">
       <details><summary>How is the price worked out?</summary><p>Cleaning and organising are charged by the hour (see the <a href="#prices">price list</a>), and end of lease is a fixed price by bedrooms and bathrooms. Tell us about your home and we'll confirm the hours before you book.</p></details>
-      <details><summary>When do I pay, and what if I need to cancel?</summary><p>You pay when you book, by card through a secure link. Cancel or reschedule free up to 48 hours before your booking. Inside 48 hours, 30% is kept to cover the cleaner's time set aside for you, and the rest is refunded.</p></details>
+      <details><summary>When do I pay, and what if I need to cancel?</summary><p>You pay when you book, by card through a secure link or by bank transfer. Cancel free up to 48 hours before your booking. Inside 48 hours, 30% is kept to cover the cleaner's time set aside for you, and the rest is refunded. Need a different date? Changing it is free with more than 24 hours' notice; with less than 24 hours' notice there's a $50 fee.</p></details>
       <details><summary>Do I need to be home?</summary><p>It's best if you're home at the start and for the final walk-through. If you can't be, tell us how we'll get in and we'll confirm it with you before the day.</p></details>
       <details><summary>Do you bring your own products and equipment?</summary><p>We always bring the equipment. For products, we can use yours, or bring ours for $20 per visit. End of lease includes products.</p></details>
       <details><summary>Will an end of lease clean get my bond back?</summary><p>We clean thoroughly to a standard checklist, but the bond decision is your agent's or landlord's. If they raise anything we missed from what we agreed, call us.</p></details>
@@ -268,6 +336,7 @@
       <select name="sector" required>
         <option value="">Choose a service…</option>
         <option>Residential: Tidying &amp; cleaning</option>
+        <option>Residential: Deep clean</option>
         <option>Residential: Home organiser</option>
         <option>Residential: Wardrobe organiser</option>
         <option>Residential: End of lease</option>
@@ -333,5 +402,6 @@
   <div class="foot-base"><span>© 2026 F10 Detailing</span><span>Photos: Unsplash</span></div>
 </div></footer>
 <script src="site.js" defer></script>
+<script src="calc.js" defer></script>
 </body>
 </html>
