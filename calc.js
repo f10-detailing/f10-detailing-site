@@ -2,7 +2,7 @@
 (function () {
   var root = document.querySelector('[data-calc]');
   if (!root) return;
-  var PRODUCTS = 20, CARPET = 40, CARPET_MIN = 3;
+  var PRODUCTS = 20, CARPET = 50, CARPET_MIN = 3;
   var EOL_BASE = 250, EOL_BED = 100, EOL_BATH = 80;
   var mode = 'hourly';
   var lines = root.querySelector('.calc-lines');
