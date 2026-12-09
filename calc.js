@@ -46,7 +46,7 @@
     }
     if (carpetBox.checked && !quoteOnly) {
       var rooms = +carpetOut.textContent;
-      items.push(['Carpet steam cleaning', rooms + ' rooms' + (rooms > CARPET_MIN ? ' ($150 + ' + (rooms - CARPET_MIN) + ' extra × ' + money(CARPET) + ')' : ' (up to 3 rooms)'), rooms * CARPET]);
+      items.push(['Carpet steam cleaning', rooms > CARPET_MIN ? rooms + ' rooms: $150 + ' + (rooms - CARPET_MIN) + ' extra × ' + money(CARPET) : 'up to 3 rooms', rooms * CARPET]);
     }
     lines.innerHTML = '';
     items.forEach(function (it) {
