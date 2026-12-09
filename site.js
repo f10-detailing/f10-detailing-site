@@ -46,6 +46,13 @@ document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res || res.error || !res.id) throw new Error((res && res.error) || 'failed');
+        // Count the lead in Google Ads and GA4 only once the sheet has saved it. No personal data is sent.
+        if (typeof gtag === 'function') {
+          try {
+            gtag('event', 'conversion', { send_to: 'AW-18624009887/Nr-cCM7zrMgdEJ-tz7BF', transaction_id: String(res.id) });
+            gtag('event', 'generate_lead', { form_page: payload.page, service: payload.sector });
+          } catch (err) {}
+        }
         form.reset();
         button.textContent = 'Request received ✓';
         status.textContent = "Thanks, we've got it. We'll call you back shortly.";
