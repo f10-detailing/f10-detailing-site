@@ -428,3 +428,19 @@ footer.site{background:var(--dark);color:var(--on-dark-dim);padding:64px 0 28px;
   .calc-row,.calc-carpet{flex-wrap:wrap;}
   .calc-row .stepper,.calc-carpet .stepper{margin-left:29px;}
 }
+/* Premium home organising page */
+.org-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.org-tile{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;}
+.org-tile .ph{aspect-ratio:3/2;background:#e9ecef center/cover no-repeat;}
+.org-tile figcaption{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.org-tile h3{font-size:20px;}
+.org-tile p{font-size:15px;}
+.org-price{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--paper);border-left:4px solid var(--yellow);border-radius:4px;padding:36px 40px;}
+.org-price h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px;}
+.org-price p{max-width:640px;}
+.org-price .btn{flex:none;}
+@media (max-width:720px){
+  .org-gallery{grid-template-columns:1fr;}
+  .org-price{flex-direction:column;align-items:stretch;padding:26px 20px;}
+  .org-price .btn{width:100%;}
+}
