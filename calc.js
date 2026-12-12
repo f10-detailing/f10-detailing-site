@@ -2,7 +2,7 @@
 (function () {
   var root = document.querySelector('[data-calc]');
   if (!root) return;
-  var PRODUCTS = 20, CARPET = 50, CARPET_MIN = 3;
+  var PRODUCTS = 20, CARPET = 150, CARPET_MIN = 1;
   var EOL_BASE = 250, EOL_BED = 100, EOL_BATH = 80;
   var mode = 'hourly';
   var lines = root.querySelector('.calc-lines');
@@ -46,7 +46,7 @@
     }
     if (carpetBox.checked && !quoteOnly) {
       var rooms = +carpetOut.textContent;
-      items.push(['Carpet steam cleaning', rooms > CARPET_MIN ? rooms + ' rooms: $150 + ' + (rooms - CARPET_MIN) + ' extra × ' + money(CARPET) : 'up to 3 rooms', rooms * CARPET]);
+      items.push(['Carpet steam cleaning', rooms + (rooms === 1 ? ' room' : ' rooms') + ' × ' + money(CARPET) + ', subject to inspection', rooms * CARPET]);
     }
     lines.innerHTML = '';
     items.forEach(function (it) {
