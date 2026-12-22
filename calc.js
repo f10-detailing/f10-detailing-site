@@ -2,7 +2,7 @@
 (function () {
   var root = document.querySelector('[data-calc]');
   if (!root) return;
-  var PRODUCTS = 20, CARPET = 150, CARPET_MIN = 1;
+  var PRODUCTS = 20, CARPET = 150, CARPET_MIN = 1, JOB_MIN = 150;
   var EOL_BASE = 250, EOL_BED = 100, EOL_BATH = 80;
   var mode = 'hourly';
   var lines = root.querySelector('.calc-lines');
@@ -48,6 +48,8 @@
       var rooms = +carpetOut.textContent;
       items.push(['Carpet steam cleaning', rooms + (rooms === 1 ? ' room' : ' rooms') + ' × ' + money(CARPET) + ', subject to inspection', rooms * CARPET]);
     }
+    var sub = items.reduce(function (s, it) { return s + it[2]; }, 0);
+    if (!quoteOnly && items.length && sub < JOB_MIN) items.push(['Minimum charge', 'jobs start at ' + money(JOB_MIN), JOB_MIN - sub]);
     lines.innerHTML = '';
     items.forEach(function (it) {
       total += it[2];
